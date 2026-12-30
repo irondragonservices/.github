@@ -86,7 +86,7 @@ jobs:
       # arm64 breaking while amd64 passes is a real outcome, not a theoretical
       # one.
       - name: Build all platforms
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@f6010ea70151369b06f0194be1051fbbdff851b2 # v6.0.2
         with:
           context: ${{ inputs.context }}
           file: ${{ inputs.dockerfile }}
@@ -99,7 +99,7 @@ jobs:
       # cannot be loaded. Build the native architecture again — the layer cache
       # from the step above makes this close to free.
       - name: Load amd64 for scanning
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@f6010ea70151369b06f0194be1051fbbdff851b2 # v6.0.2
         with:
           context: ${{ inputs.context }}
           file: ${{ inputs.dockerfile }}
